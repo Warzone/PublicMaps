@@ -1,0 +1,68 @@
+<map proto="1.5.1">
+<name>Warzone @ CubedCon '24</name>
+<created>2024-09-08</created>
+<version>1.0.0</version>
+<objective>Be the first player to reach the end!</objective>
+<gamemode>arcade</gamemode>
+<time>8m</time>
+<authors>
+    <author uuid="811968c3-0a9f-4cb5-80af-19ce37141341" contribution="Booth coordination and design"/> <!-- BennyDoesStuff -->
+    <author uuid="4019ebc4-e6d7-44e1-ad5a-66dfd5f1c613" contribution="Booth design"/> <!-- JorgeberrexMC -->
+    <author uuid="edbd4cdb-63a5-4cec-944c-2b6bda56f51f" contribution="Booth design"/> <!-- Owehttamy -->
+    <author uuid="6ff4ade9-e968-4acd-80eb-1a6fa89629fb" contribution="Booth design and XML"/> <!-- _Pear -->
+    <author uuid="571c1d9d-4d49-43bd-bfdb-30563e920ca9" contribution="Booth design"/> <!-- Wesdial -->
+</authors>
+<contributors>
+    <contributor uuid="fe3608b7-d105-4029-8800-34b3147065b6" contribution="Rooted-inspired tower"/> <!-- rockymine -->
+    <contributor contribution="Secured us a plot at CubedCon 2024 and 2025">Minehut</contributor>
+</contributors>
+<!-- Spawn Definitions -->
+<spawns>
+    <spawn kit="spawn-kit" region="spawn"/>
+    <default region="spawn"/>
+</spawns>
+<players colors="true" min="1" max="50" show-name-tags="false"/>
+<kits>
+    <kit id="spawn-kit">
+        <effect>invisibility</effect>
+        <boots unbreakable="true" locked="true" team-color="true" material="leather boots"/>
+    </kit>
+</kits>
+<!-- Scoring -->
+<filters>
+    <score id="score-0">0</score>
+    <score id="score-1">1</score>
+    <score id="score-2">2</score>
+    <score id="score-3">3</score>
+</filters>
+<!-- Regions -->
+<regions>
+    <rectangle id="plot" min="26,1" max="1,26"/>
+    <point id="spawn">22.0,2,2.0</point>
+    <cuboid id="area-1" min="7,7,7" max="17,12,5"/>
+    <cuboid id="area-2" min="18,12,23" max="24,8,25"/>
+    <cuboid id="area-3" min="17,18,16" max="25,27,24"/>
+    <cuboid id="area-4" min="10,21,6" max="7,26,3"/>
+    <apply block="never" use="never"/>
+    <apply region="plot" leave="never" message="You may not leave the plot."/>
+</regions>
+<!-- Score points -->
+<score>
+    <limit>4</limit>
+    <box points="1" region="area-1" silent="true" filter="score-0"/>
+    <box points="1" region="area-2" silent="true" filter="score-1"/>
+    <box points="1" region="area-3" silent="true" filter="score-2"/>
+    <box points="1" region="area-4" silent="false" filter="score-3"/>
+</score>
+<itemremove>
+    <item>leather boots</item>
+</itemremove>
+<timelock>on</timelock>
+<hunger>
+    <depletion>off</depletion>
+</hunger>
+<disabledamage>
+    <damage>fall</damage>
+    <damage>entity attack</damage>
+</disabledamage>
+</map>
