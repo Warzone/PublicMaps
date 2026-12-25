@@ -34,5 +34,5 @@ For this example, we will be using `void-death` include to show how you can over
 
 Like normal map files, includes must follow these requirements:
 
--   All includes must have valid XML syntax. The map protocol must be `1.4.2`.
+-   All includes must have valid XML syntax. The XML must resemble the latest PGM protocol version.
 -   Includes must be extensively tested as they have the potential to affect countless maps.
